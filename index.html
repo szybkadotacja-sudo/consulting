@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="description" content="Consulting Vercel – nowoczesne doradztwo w dotacjach: start, rozwój firm, cyfryzacja, zielona energia, kapitał ludzki. Wnioski, rozliczenia, audyty." />
+  <title>Consulting Vercel – Dotacje • Projekty UE • Szkolenia</title>
+  <style>
+    /* ====== CORE / THEME ====== */
+    *,*::before,*::after { box-sizing:border-box }
+    :root{
+      --bg:#0b1020; --panel:#0e1530; --glass:rgba(255,255,255,.06);
+      --txt:#e6f1ff; --muted:#9aa6c3; --line:rgba(255,255,255,.12);
+      --primary:#22d3ee; --primary-2:#60a5fa; --accent:#34d399; --danger:#fb7185; --warn:#fbbf24;
+      --radius:18px; --shadow:0 14px 40px rgba(0,0,0,.45);
+      --grad: radial-gradient(1000px 600px at 0% -10%, rgba(56,189,248,.20), transparent 60%),
+              radial-gradient(900px 600px at 100% 0%, rgba(34,197,94,.15), transparent 60%),
+              linear-gradient(180deg,#0b1020 0%,#0b1020 100%);
+    }
+    html,body{height:100%}
+    body{margin:0; background:var(--bg); color:var(--txt); font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial; line-height:1.6}
+
+    .container{width:min(1200px,94vw); margin:0 auto}
+    a{color:inherit}
+
+    /* ====== HEADER ====== */
+    header{position:sticky; top:0; z-index:60; background:rgba(11,16,32,.78); backdrop-filter:saturate(160%) blur(10px); border-bottom:1px solid var(--line)}
+    nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{font-weight:800; letter-spacing:.2px; text-decoration:none; color:var(--txt); font-size:20px}
+    .menu{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+    .menu a{color:var(--muted); text-decoration:none; font-weight:600; font-size:15px}
+    .menu a:hover{color:var(--txt)}
+    .cta-pill{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; text-decoration:none; font-weight:800; background:linear-gradient(90deg,var(--primary),var(--primary-2)); color:#04111f}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; background:var(--glass); border:1px solid var(--line); color:var(--txt)}
+    .btn:hover{background:rgba(255,255,255,.10)}
+    .hamb{display:none; background:none; border:0; color:var(--txt); font-size:26px}
+
+    /* ====== HERO ====== */
+    .hero{background:var(--grad); padding:96px 0 64px}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center}
+    .eyebrow{display:inline-flex; gap:8px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--glass); color:var(--primary); font-weight:700}
+    h1{font-size:clamp(34px,6vw,60px); line-height:1.1; margin:14px 0}
+    .lead{color:var(--muted); font-size:18px; max-width:700px}
+    .kpi{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+    .tile{background:var(--glass); border:1px solid var(--line); border-radius:12px; padding:14px}
+    .tile b{display:block; font-size:22px}
+    .badge{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--glass); color:var(--muted); font-size:12px}
+
+    /* ====== SECTIONS ====== */
+    section{padding:72px 0}
+    .sec-head{margin-bottom:22px}
+    .sec-head h2{margin:0; font-size:clamp(22px,4vw,36px)}
+    .sec-head p{margin:6px 0 0; color:var(--muted)}
+    .grid{display:grid; gap:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03)); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); transition:.25s transform,.25s box-shadow}
+    .card:hover{transform:translateY(-4px); box-shadow:0 18px 36px rgba(2,6,23,.45)}
+    .card h3{margin:6px 0 8px}
+
+    /* ====== DONATIONS LIST ====== */
+    .donations{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+    .meta .badge{font-size:11px}
+
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; font-weight:700; border:1px solid var(--line); background:var(--glass)}
+    .ok{color:var(--accent)} .no{color:var(--danger)} .warn{color:var(--warn)}
+
+    /* ====== FAQ ====== */
+    .faq{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    details{cursor:pointer}
+    details > summary{font-weight:800}
+    details[open]{background:rgba(255,255,255,.04)}
+
+    /* ====== CTA STRIP ====== */
+    .cta-strip{display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; padding:18px; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(90deg,rgba(34,211,238,.18),rgba(96,165,250,.18))}
+
+    /* ====== CONTACT ====== */
+    .contact{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    label{font-size:13px; color:var(--muted)}
+    input,select,textarea{width:100%; padding:12px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--txt)}
+    textarea{min-height:120px}
+    .policy{font-size:12px; color:var(--muted)}
+
+    /* ====== FOOTER ====== */
+    footer{padding:36px 0; border-top:1px solid var(--line); background:rgba(2,6,23,.4); color:var(--muted); text-align:center}
+    .copy{margin-top:10px; font-size:12px}
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width:980px){ .hero-grid{grid-template-columns:1fr} .contact{grid-template-columns:1fr} .menu{display:none; position:absolute; right:16px; top:60px; background:rgba(11,16,32,.96); border:1px solid var(--line); border-radius:12px; padding:12px; flex-direction:column} .menu.open{display:flex} .hamb{display:inline-block} .kpi{grid-template-columns:1fr 1fr 1fr} }
+    @media (max-width:600px){ .kpi{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <!-- ====== HEADER ====== -->
+  <header aria-label="Główna nawigacja">
+    <div class="container">
+      <nav>
+        <a class="brand" href="#">Consulting Vercel</a>
+        <button class="hamb" aria-controls="menu" aria-expanded="false" aria-label="Pokaż/Ukryj menu">☰</button>
+        <div id="menu" class="menu" role="navigation">
+          <a href="#uslugi">Usługi</a>
+          <a href="#projekty">Projekty UE</a>
+          <a href="#dotacje">Aktualne dotacje</a>
+          <a href="#onas">O nas</a>
+          <a href="#referencje">Referencje</a>
+          <a href="#faq">FAQ</a>
+          <a href="#blog">Insights</a>
+          <a href="#kontakt" class="cta-pill">Kontakt</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====== HERO ====== -->
+    <section class="hero" id="start">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Finansowanie rozwoju • 360°</span>
+          <h1>Dotacje dla startujących i rozwijających się firm – <span style="background:linear-gradient(90deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;color:transparent">od strategii do rozliczenia</span></h1>
+          <p class="lead">Wyszukujemy najlepsze programy (FENG, FERS, KPO, RPO/LGD, PROO, EFS+), piszemy wnioski, prowadzimy rozliczenia i przygotowujemy do kontroli. Minimum formalności – maksimum efektu.</p>
+          <div class="meta" aria-label="Szybkie fakty">
+            <span class="badge">97% skuteczności w naborach</span>
+            <span class="badge">20+ lat doświadczenia</span>
+            <span class="badge">500+ obsłużonych klientów</span>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="cta-pill" href="#dotacje">Sprawdź aktualne dotacje</a>
+            <a class="btn" href="#kontakt">Bezpłatna konsultacja</a>
+          </div>
+        </div>
+        <aside class="card" aria-label="Podsumowanie wyników">
+          <h3 style="margin:0">Wyniki, które mają znaczenie</h3>
+          <p class="lead" style="font-size:14px; margin:6px 0 10px">Dostarczamy finansowanie i kompetencje – na czas i zgodnie z wytycznymi.</p>
+          <div class="kpi">
+            <div class="tile"><b>120 mln zł</b><span class="policy">Pozyskane środki</span></div>
+            <div class="tile"><b>340+</b><span class="policy">Zrealizowanych projektów</span></div>
+            <div class="tile"><b>1 800</b><span class="policy">Miejsc stażowych</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====== USŁUGI (nowoczesne moduły) ====== -->
+    <section id="uslugi">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Co robimy</h2>
+          <p>Kompletna obsługa dofinansowań, projektów i rozwoju kapitału ludzkiego – end-to-end.</p>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <article class="card">
+            <span class="pill">Dotacje & granty</span>
+            <h3>Inwestycje i B+R</h3>
+            <p>Due diligence projektu, wybór programu, wniosek (biznesplan, FS, harmonogram), negocjacje i rozliczenia.</p>
+            <ul class="policy" style="margin:0 0 0 18px">
+              <li>FENG, FERS, KPO, RPO/LGD</li><li>Zmiany w projekcie, aneksy, audyty</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="pill">HR & staże</span>
+            <h3>Staże i praktyki</h3>
+            <p>Rekrutacja, mentoring, ścieżki kompetencji, monitoring rezultatów. Wysoka retencja zatrudnienia.</p>
+          </article>
+          <article class="card">
+            <span class="pill">Zatrudnienie</span>
+            <h3>Subsydiowane etaty</h3>
+            <p>Tworzenie miejsc pracy z dofinansowaniem (PUP/UE), wnioski, rozliczenia, kontrola trwałości.</p>
+          </article>
+          <article class="card">
+            <span class="pill">Projekty UE</span>
+            <h3>Realizacja end-to-end</h3>
+            <p>Od koncepcji przez wdrożenie do audytu – zgodność z wytycznymi i politykami horyzontalnymi.</p>
+          </article>
+          <article class="card">
+            <span class="pill">Szkolenia</span>
+            <h3>Szkolenia & rozwój</h3>
+            <p>HR, ESG, digital, sprzedaż – możliwe finansowanie z UE/KFS. Programy szyte na miarę.</p>
+          </article>
+          <article class="card">
+            <span class="pill">Doradztwo</span>
+            <h3>Strategia finansowania</h3>
+            <p>Roadmapa naborów, analiza luk, przygotowanie do konkursów, compliance i governance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SPECJALIZACJE UE ====== -->
+    <section id="projekty">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Specjalizacje projektowe UE</h2>
+          <p>Skupiamy się na szybkim dowożeniu mierzalnych rezultatów.</p>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+          <div class="card">
+            <h3>Cyfryzacja i AI</h3>
+            <p>Automatyzacja procesów, AI w usługach i administracji, integracja systemów i cyberbezpieczeństwo.</p>
+            <div class="meta"><span class="badge">TR: 9 mies.</span><span class="badge">Budżet: 3,2 mln zł</span></div>
+          </div>
+          <div class="card">
+            <h3>Zielona transformacja</h3>
+            <p>Efektywność energetyczna, OZE, GOZ, dekarbonizacja łańcucha dostaw, audyty i inwestycje.</p>
+            <div class="meta"><span class="badge">TR: 12 mies.</span><span class="badge">Budżet: 5,1 mln zł</span></div>
+          </div>
+          <div class="card">
+            <h3>Kapitał ludzki</h3>
+            <p>Upskilling/reskilling, staże, aktywizacja zawodowa, programy inkluzywne, EFS+.</p>
+            <div class="meta"><span class="badge">TR: 6 mies.</span><span class="badge">Budżet: 1,4 mln zł</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== AKTUALNE DOTACJE – ROZWINIĘTE WARUNKI ====== -->
+    <section id="dotacje" aria-label="Aktualne dotacje i zapisy">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Aktualne dotacje</h2>
+          <p>Wybierz program i zapisz się – liczba miejsc ograniczona (65 zgłoszeń).</p>
+        </div>
+
+        <div class="grid donations">
+          <!-- 1. START -->
+          <article class="card">
+            <span class="pill warn">💼 DOTACJA NA START – do 75 000 zł</span>
+            <h3>Kto może?</h3>
+            <p class="policy">Osoby planujące otwarcie działalności gospodarczej.</p>
+            <h4>Wymagania</h4>
+            <ul class="policy" style="margin:0 0 10px 18px">
+              <li>pełnoletniość</li>
+              <li>brak zarejestrowanej działalności w ostatnich 12 mies.</li>
+              <li>brak zaległości w ZUS i US</li>
+            </ul>
+            <h4>Na co środki?</h4>
+            <ul class="policy" style="margin:0 0 10px 18px">
+              <li>sprzęt, narzędzia, oprogramowanie</li>
+              <li>marketing (logo, strona www), kampanie</li>
+              <li>składki ZUS</li>
+              <li>szkolenia zawodowe</li>
+            </ul>
+            <p><span class="pill no">🚫 Wykluczone: dzierżawa, leasing, zakup nieruchomości</span></p>
+            <div class="meta"><span class="badge">Rekrutacja: początek września</span><span class="badge">Limit: 65 miejsc</span></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px">
+              <button class="cta-pill" data-program="Dotacja na start – 75 000 zł">Zapisz się</button>
+              <a class="btn" href="#faq">Warunki & FAQ</a>
+            </div>
+          </article>
+
+          <!-- 2. ISTNIEJĄCE -->
+          <article class="card">
+            <span class="pill">🔧 DOTACJA DLA ISTNIEJĄCYCH FIRM – do 120 000 zł</span>
+            <h3>Kto może?</h3>
+            <p class="policy">Firmy/spółki/NGO działające min. 6 mies.</p>
+            <h4>Wymagania</h4>
+            <ul class="policy" style="margin:0 0 10px 18px">
+              <li>aktywna działalność &ge; 6 mies.</li>
+              <li>realny plan rozwoju (opis inwestycji)</li>
+              <li>brak zaległości podatkowych</li>
+            </ul>
+            <h4>Na co środki?</h4>
+            <ul class="policy" style="margin:0 0 10px 18px">
+              <li>zatrudnienie pracownika</li>
+              <li>rozwój usług/produktów</li>
+              <li>digitalizacja, maszyny, automatyzacja</li>
+              <li>kampanie promocyjne</li>
+            </ul>
+            <p><span class="pill no">🚫 Bez: zakup nieruchomości, </span></p>
+            <div class="meta"><span class="badge">Nabór: otwarty</span><span class="badge">Tryb: ciągły</span></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px">
+              <button class="cta-pill" data-program="Dotacja dla istniejących – 120 000 zł">Zapisz się</button>
+              <a class="btn" href="#faq">Warunki & FAQ</a>
+            </div>
+          </article>
+
+          <!-- 3. CYFRYZACJA MŚP – nowy program -->
+          <article class="card">
+            <span class="pill">🖥️ CYFRYZACJA MŚP – do 250 000 zł</span>
+            <p class="policy">Zakup i wdrożenie oprogramowania, automatyzacja, AI, integracje systemów, cyber-bezpieczeństwo.</p>
+            <div class="meta"><span class="badge">Nabór: wrzesień</span><span class="badge">Poziom dofin.: do 70%</span></div>
+            <ul class="policy" style="margin:10px 0 10px 18px">
+              <li>Beneficjenci: mikro/małe/średnie (min. 12 mies. działalności)</li>
+              <li>Wkład własny: min. 30%</li>
+              <li>Max. czas realizacji: 12 mies.</li>
+            </ul>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <button class="cta-pill" data-program="Cyfryzacja MŚP – 250 000 zł">Zapisz się</button>
+              <a class="btn" href="#faq">Warunki & FAQ</a>
+            </div>
+          </article>
+
+          <!-- 4. ZIELONA ENERGIA – nowy program -->
+          <article class="card">
+            <span class="pill">🌱 ZIELONA ENERGIA DLA FIRM – do 400 000 zł</span>
+            <p class="policy">PV, magazyny energii, pompy ciepła, modernizacja efektywności, audyt energetyczny.</p>
+            <div class="meta"><span class="badge">Nabór: październik</span><span class="badge">Poziom dofin.: do 60%</span></div>
+            <ul class="policy" style="margin:10px 0 10px 18px">
+              <li>Beneficjenci: MŚP i JST (zgodnie z regulaminem)</li>
+              <li>Wymóg audytu efektywności</li>
+              <li>Okres trwałości: 36 mies.</li>
+            </ul>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <button class="cta-pill" data-program="Zielona energia – 400 000 zł">Zapisz się</button>
+              <a class="btn" href="#faq">Warunki & FAQ</a>
+            </div>
+          </article>
+
+          <!-- 5. KOMPETENCJE/EFS+ – nowy program -->
+          <article class="card">
+            <span class="pill">👩‍🎓 ROZWÓJ KOMPETENCJI (EFS+) – do 150 000 zł</span>
+            <p class="policy">Szkolenia pracowników (cyfrowe, ESG, sprzedaż, zarządzanie), certyfikacje, doradztwo HR.</p>
+            <div class="meta"><span class="badge">Nabór: grudzień</span><span class="badge">Poziom dofin.: do 80%</span></div>
+            <ul class="policy" style="margin:10px 0 10px 18px">
+              <li>Beneficjenci: firmy i NGO (min. 6 mies.)</li>
+              <li>Wkład własny: od 20%</li>
+              <li>Wsparcie: szkolenia + doradztwo</li>
+            </ul>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <button class="cta-pill" data-program="Rozwój kompetencji (EFS+) – 150 000 zł">Zapisz się</button>
+              <a class="btn" href="#faq">Warunki & FAQ</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <p class="policy" style="margin:0">
+            📅 Wyniki konkursów (FENG, FERS, KPO, RPO/LGD) – <b>koniec września 2025</b>. Pełna dokumentacja rekrutacyjna (wnioski, formularze, regulaminy) zostanie udostępniona po ogłoszeniu list przez instytucje wdrażające.
+            <br>💡 Przykładowe źródła: <b>FENG</b>, <b>FERS</b>, <b>KPO</b>, <b>LGD/RPO</b>, <b>PROO</b>, <b>EFS+</b>.
+            <br>🧾 Przygotowanie kompletnego wniosku: <b>1200 zł</b>.
+            <br>📌 Liczba miejsc ograniczona – zapisujemy tylko <b>20 osób</b>, które zgłosimy jako potencjalnych beneficjentów (przekazujemy wnioski do rekrutacji).
+            <br>📩 Zgłoszenia/pytania: <a href="mailto:szybkadotacja@gmail.com">szybkadotacja@gmail.com</a> (dla nowych firm prosimy o: imię i nazwisko).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== O NAS ====== -->
+    <section id="onas">
+      <div class="container">
+        <div class="sec-head"><h2>Dlaczego Consulting Vercel</h2></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:18px">
+          <div class="card">
+            <h3>Rozliczenia bez stresu</h3>
+            <p>Dokumentacja, wskaźniki, monitoring i przygotowanie do kontroli – zgodnie z wytycznymi i politykami horyzontalnymi.</p>
+          </div>
+          <div class="card">
+            <h3>Rozwój, nie papierologia</h3>
+            <p>Automatyzujemy biurokrację i porządkujemy procesy, abyś skupił się na rezultatach i biznesie.</p>
+          </div>
+          <div class="card">
+            <h3>Transparentny model</h3>
+            <p>Fixed-fee, success-fee lub model mieszany – jasno i bez drobnego druku.</p>
+          </div>
+          <div class="card">
+            <h3>Jak pracujemy</h3>
+            <ol class="policy" style="padding-left:18px; margin:0">
+              <li>Diagnoza i mapowanie źródeł finansowania</li>
+              <li>Koncepcja + checklisty zgodności</li>
+              <li>Wniosek/budżet/harmonogram/wskaźniki</li>
+              <li>Realizacja, monitoring, rozliczenie, audyt</li>
+            </ol>
+            <a href="#kontakt" class="btn" style="margin-top:10px">Umów krótkie spotkanie</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== REFERENCJE ====== -->
+    <section id="referencje" aria-label="Opinie klientów">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Zaufali nam</h2>
+          <p>Setki organizacji z sektora MŚP, NGO i administracji.</p>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <div class="card"><p>„CV przeprowadziło nas przez cały proces dotacyjny. Zero poprawek, szybka umowa.”</p><div class="policy">Anna K., produkcja</div></div>
+          <div class="card"><p>„Program stażowy wzorowy – 70% uczestników przeszło na etat.”</p><div class="policy">Marek S., IT</div></div>
+          <div class="card"><p>„Audyt zgodności przed kontrolą oszczędził nam tygodni nerwów.”</p><div class="policy">Ewa P., NGO</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FAQ ====== -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>FAQ – najczęstsze pytania</h2>
+          <p>Krótko i konkretnie – jak działamy i co zapewniamy.</p>
+        </div>
+        <div class="grid faq">
+          <details class="card">
+            <summary>Ile trwa przygotowanie wniosku?</summary>
+            <p>Zwykle 1–3 tygodnie (zależnie od złożoności). Tryb „fast-track” skracamy do kilku dni.</p>
+          </details>
+          <details class="card">
+            <summary>Rozliczacie projekty i wspieracie podczas kontroli?</summary>
+            <p>Tak – pełne rozliczenia, monitoring wskaźników i przygotowanie do kontroli/audytu.</p>
+          </details>
+          <details class="card">
+            <summary>Na jakim modelu wynagradzania pracujecie?</summary>
+            <p>Fixed-fee, success-fee lub model mieszany. Zasady ustalamy przed startem.</p>
+          </details>
+          <details class="card">
+            <summary>Czy pomagacie w szkoleniach dofinansowanych?</summary>
+            <p>Tak – program, dobór źródła (UE/KFS), rozliczenie i raportowanie.</p>
+          </details>
+          <details class="card">
+            <summary>Czy napiszecie za mnie wniosek o dotację?</summary>
+            <p>Tak. Możesz mieć swój szkic lub zlecić nam całość. Koszt przygotowania pełnego wniosku: <b>1200 zł</b>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== BLOG / INSIGHTS ====== -->
+    <section id="blog">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Insights</h2>
+          <p>Praktyczne wskazówki i przeglądy naborów.</p>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <article class="card">
+            <h3>Mapa finansowa MŚP 2025</h3>
+            <p>Portfel dotacji: inwestycje, B+R, cyfryzacja, zielona transformacja.</p>
+            <div class="policy">7 min • Strategia</div>
+          </article>
+          <article class="card">
+            <h3>Staże: jak zwiększyć retencję</h3>
+            <p>Onboarding, mentoring i 5 taktyk, które podnoszą zatrudnienie.</p>
+            <div class="policy">5 min • HR</div>
+          </article>
+          <article class="card">
+            <h3>Audyt zgodności przed kontrolą</h3>
+            <p>Checklisty i dashboardy – jak spać spokojnie w projekcie.</p>
+            <div class="policy">6 min • Compliance</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CTA STRIP ====== -->
+    <section aria-label="Wezwanie do działania">
+      <div class="container">
+        <div class="cta-strip">
+          <div>
+            <h3 style="margin:0">Masz pomysł? My mamy finansowanie.</h3>
+            <p style="margin:4px 0 0; color:#04111f">Daj nam 20 minut – pokażemy realne opcje, terminy i budżety.</p>
+          </div>
+          <a class="cta-pill" href="#kontakt">Umów konsultację</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== KONTAKT ====== -->
+    <section id="kontakt" aria-label="Formularz kontaktowy">
+      <div class="container contact">
+        <div>
+          <h2 style="margin-top:0">Skontaktuj się</h2>
+          <p class="policy">Opisz krótko swój projekt – wrócimy z propozycją finansowania i kolejnymi krokami.</p>
+
+          <!-- Formularz: mailto (natychmiast) lub „Zapisz się” z kart buduje wiadomość automatycznie -->
+          <form id="contactForm" novalidate>
+            <div>
+              <label for="name">Imię i nazwisko</label>
+              <input id="name" name="name" type="text" placeholder="Jan Kowalski" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="jan@firma.pl" required>
+            </div>
+            <div>
+              <label for="topic">Temat</label>
+              <select id="topic" name="topic">
+                <option>Dotacje / granty</option>
+                <option>Staże</option>
+                <option>Zatrudnienie subsydiowane</option>
+                <option>Projekt UE</option>
+                <option>Szkolenia</option>
+                <option>Inne</option>
+              </select>
+            </div>
+            <div>
+              <label for="msg">Wiadomość</label>
+              <textarea id="msg" name="message" placeholder="Kilka zdań o potrzebie i celu…" required></textarea>
+            </div>
+            <label class="policy"><input type="checkbox" id="rodo" required> Wyrażam zgodę na przetwarzanie danych w celu kontaktu (RODO).</label>
+
+            <button type="submit" class="cta-pill" style="cursor:pointer">Wyślij wiadomość</button>
+            <p id="formInfo" class="policy" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+          </form>
+          <p class="policy" style="margin-top:10px">lub napisz bezpośrednio: <a href="mailto:szybkadotacja@gmail.com">szybkadotacja@gmail.com</a></p>
+        </div>
+
+        <div class="card">
+          <h3>Dane firmy</h3>
+          <p><b>Consulting Vercel Sp. z o.o.</b><br>ul. Daszyńskiego 1, 00-843 Warszawa</p>
+          <p>NIP: w trakcie aktualizacji • KRS: wkrakcie aktualizacji</p>
+          <p><a href="mailto:szybkadotacja@gmail.com">szybkadotacja@gmail.com</a><br>
+             +48 655 598 036</p>
+          <p class="policy">Godziny: pon.–pt. 10:00–16:00</p>
+
+          <div class="map">
+            <iframe title="Mapa biura" src="https://www.openstreetmap.org/export/embed.html?bbox=21.006%2C52.229%2C21.016%2C52.235&layer=mapnik"
+              style="width:100%;height:240px;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div>Nowoczesne doradztwo w pozyskiwaniu finansowania i rozwoju kompetencji.</div>
+      <div class="copy">© <span id="year"></span> Consulting Vercel • Wszelkie prawa zastrzeżone.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== MOBILE MENU ======
+    const hamb = document.querySelector('.hamb');
+    const menu = document.getElementById('menu');
+    hamb?.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      hamb.setAttribute('aria-expanded', String(open));
+    });
+
+    // ====== FOOTER YEAR ======
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ====== CONTACT: mailto submit ======
+    const form = document.getElementById('contactForm');
+    const info = document.getElementById('formInfo');
+
+    function buildMailto({name, email, topic, message}) {
+      const to = 'szybkadotacja@gmail.com';
+      const subject = encodeURIComponent(`[Consulting Vercel] ${topic} – ${name}`);
+      const body = encodeURIComponent(
+        `Imię i nazwisko: ${name}\nEmail: ${email}\nTemat: ${topic}\n\nWiadomość:\n${message}\n\nRODO: wyrażam zgodę na kontakt.`
+      );
+      return `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity() || !document.getElementById('rodo').checked) {
+        info.textContent = 'Uzupełnij pola i zaznacz zgodę RODO.';
+        info.style.color = 'var(--danger)';
+        return;
+      }
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        topic: form.topic.value,
+        message: form.message.value.trim()
+      };
+      // Otwórz klienta poczty
+      window.location.href = buildMailto(payload);
+      info.textContent = 'Otwieram klienta poczty…';
+      info.style.color = 'var(--accent)';
+      form.reset();
+    });
+
+    // ====== ONE-CLICK SIGNUP: buttons in "Aktualne dotacje" ======
+    document.querySelectorAll('#dotacje button[data-program]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const program = btn.getAttribute('data-program');
+        const subject = `[ZAPIS] ${program}`;
+        const body = `Dzień dobry,\n\nChcę zapisać się do programu: ${program}.\n\nDane kontaktowe:\nImię i nazwisko: \nEmail: \nTelefon: \nNIP (jeśli dotyczy): \n\nKrótki opis planu/inwestycji: \n\nWyrażam zgodę na kontakt (RODO).`;
+        const href = `mailto:szybkadotacja@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = href;
+      });
+    });
+  </script>
+</body>
+</html>
